@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - Mural</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .card-admin {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            color: #1f2937;
+        }
+
+        .topo-painel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f3f4f6;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .topo-painel h2 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #111827;
+        }
+
+        .btn-sair {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-sair:hover {
+            background: #fca5a5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #4b5563;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: #7c3aed;
+        }
+
+        input[type="file"] {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.95rem;
+        }
+
+        .btn-publicar {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-publicar:hover {
+            background: #059669;
+        }
+
+        .btn-publicar:active {
+            transform: scale(0.98);
+        }
+
+        /* Lista de Gerenciamento */
+        .item-aviso {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #f3f4f6;
+            gap: 15px;
+        }
+
+        .item-aviso:last-child {
+            border-bottom: none;
+        }
+
+        .info-aviso {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            overflow: hidden;
+        }
+
+        .info-aviso img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .sem-foto {
+            width: 60px;
+            height: 60px;
+            background: #f3f4f6;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: #9ca3af;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .texto-aviso {
+            overflow: hidden;
+        }
+
+        .texto-aviso h4 {
+            font-size: 1.1rem;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+        .texto-aviso p {
+            font-size: 0.95rem;
+            color: #6b21a8;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 450px;
+        }
+
+        .btn-apagar {
+            background: #fef2f2;
+            color: #ef4444;
+            border: 1px solid #fca5a5;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-apagar:hover {
+            background: #fee2e2;
+        }
+
+        @media (max-width: 640px) {
+            .item-aviso {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .btn-apagar {
+                width: 100%;
+                text-align: center;
+            }
+            .texto-aviso p {
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Card de Postagem -->
+        <div class="card-admin">
+            <div class="topo-painel">
+                <h2>📢 Nova Publicação</h2>
+                <button onclick="logout()" class="btn-sair">Sair</button>
+            </div>
+            
+            <form id="formAviso" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>Título do Aviso</label>
+                    <input type="text" name="titulo" required>
+                </div>
+                <div class="form-group">
+                    <label>Conteúdo / Descrição do Comunicado</label>
+                    <textarea name="conteudo" rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Imagem de Referência (Opcional)</label>
+                    <input type="file" name="imagem" accept="image/*">
+                </div>
+                <button type="submit" class="btn-publicar">🚀 Publicar Aviso</button>
+            </form>
+        </div>
+
+        <!-- Card de Gerenciamento -->
+        <div class="card-admin">
+            <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 20px; border-bottom: 2px solid #f3f4f6; padding-bottom: 15px;">📋 Gerenciar Avisos Atuais</h2>
+            <div id="listaAdmin">
+                <!-- Injetado dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function carregarGerenciador() {
+            const res = await fetch('/api/avisos');
+            if(res.status === 401) window.location.href = 'login.html';
+            
+            const avisos = await res.json();
+            const lista = document.getElementById('listaAdmin');
+            lista.innerHTML = '';
+
+            if (avisos.length === 0) {
+                lista.innerHTML = '<p style="color: #9ca3af; text-align: center; padding: 20px 0;">Nenhum aviso publicado ainda.</p>';
+                return;
+            }
+
+            avisos.forEach(aviso => {
+                lista.innerHTML += `
+                    <div class="item-aviso">
+                        <div class="info-aviso">
+                            ${aviso.imagem ? `<img src="${aviso.imagem}" alt="Referência">` : '<div class="sem-foto">Sem foto</div>'}
+                            <div class="texto-aviso">
+                                <h4>${aviso.titulo}</h4>
+                                <p>${aviso.conteudo}</p>
+                            </div>
+                        </div>
+                        <button onclick="deletarAviso(${aviso.id})" class="btn-apagar">Apagar</button>
+                    </div>
+                `;
+            });
+        }
+
+        document.getElementById('formAviso').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+
+            const res = await fetch('/api/avisos', { method: 'POST', body: formData });
+            if (res.ok) {
+                e.target.reset();
+                carregarGerenciador();
+            } else {
+                alert('Erro ao publicar aviso.');
+            }
+        });
+
+        async function deletarAviso(id) {
+            if (!confirm('Deseja mesmo excluir este aviso?')) return;
+            const res = await fetch(`/api/avisos/${id}`, { method: 'DELETE' });
+            if (res.ok) carregarGerenciador();
+        }
+
+        async function logout() {
+            await fetch('/api/logout', { method: 'POST' });
+            window.location.href = 'index.html';
+        }
+
+        carregarGerenciador();
+    </script>
+</body>
+</html>
